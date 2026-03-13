@@ -1,0 +1,235 @@
+# ============================================================
+# config.yaml — Central Project Configuration
+# Demand Prediction & Dynamic Pricing for Indian Cities
+# ============================================================
+
+project:
+  name: "Demand Prediction & Dynamic Pricing — Indian Cities"
+  version: "1.0.0"
+  description: "ML-powered demand forecasting and dynamic pricing for local Indian markets"
+  author: "Data Science Team"
+  created: "2026-02-01"
+
+# ── Cities ───────────────────────────────────────────────────
+cities:
+  tier1:
+    - name: Delhi
+      state: "Delhi"
+      lat: 28.6139
+      lon: 77.2090
+      population_million: 32.9
+      timezone: "Asia/Kolkata"
+    - name: Mumbai
+      state: "Maharashtra"
+      lat: 19.0760
+      lon: 72.8777
+      population_million: 20.7
+      timezone: "Asia/Kolkata"
+    - name: Bangalore
+      state: "Karnataka"
+      lat: 12.9716
+      lon: 77.5946
+      population_million: 13.2
+      timezone: "Asia/Kolkata"
+    - name: Hyderabad
+      state: "Telangana"
+      lat: 17.3850
+      lon: 78.4867
+      population_million: 10.5
+      timezone: "Asia/Kolkata"
+  tier2:
+    - name: Chennai
+      state: "Tamil Nadu"
+      lat: 13.0827
+      lon: 80.2707
+      population_million: 11.0
+      timezone: "Asia/Kolkata"
+    - name: Kolkata
+      state: "West Bengal"
+      lat: 22.5726
+      lon: 88.3639
+      population_million: 14.9
+      timezone: "Asia/Kolkata"
+    - name: Pune
+      state: "Maharashtra"
+      lat: 18.5204
+      lon: 73.8567
+      population_million: 7.4
+      timezone: "Asia/Kolkata"
+    - name: Ahmedabad
+      state: "Gujarat"
+      lat: 23.0225
+      lon: 72.5714
+      population_million: 8.4
+      timezone: "Asia/Kolkata"
+
+# ── Product Categories ────────────────────────────────────────
+product_categories:
+  - id: fmcg
+    name: "FMCG (Fast Moving Consumer Goods)"
+    base_elasticity: -0.8
+    min_price_pct: 0.80   # minimum price = 80% of base
+    max_price_pct: 1.30   # maximum price = 130% of base
+    restock_lead_days: 2
+  - id: electronics
+    name: "Consumer Electronics"
+    base_elasticity: -1.4
+    min_price_pct: 0.85
+    max_price_pct: 1.25
+    restock_lead_days: 5
+  - id: apparel
+    name: "Apparel & Fashion"
+    base_elasticity: -1.2
+    min_price_pct: 0.60
+    max_price_pct: 1.50
+    restock_lead_days: 7
+  - id: food_delivery
+    name: "Food Delivery & Restaurants"
+    base_elasticity: -0.5
+    min_price_pct: 0.90
+    max_price_pct: 1.40
+    restock_lead_days: 0
+  - id: transport
+    name: "Urban Transport (Ride-hailing)"
+    base_elasticity: -0.4
+    min_price_pct: 0.85
+    max_price_pct: 2.50
+    restock_lead_days: 0
+  - id: fresh_produce
+    name: "Fresh Produce & Groceries"
+    base_elasticity: -0.6
+    min_price_pct: 0.70
+    max_price_pct: 1.60
+    restock_lead_days: 1
+
+# ── Data Paths ────────────────────────────────────────────────
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  synthetic_dir: "data/synthetic"
+  model_artifacts_dir: "models/artifacts"
+  cache_dir: ".cache"
+  date_column: "date"
+  target_column: "demand"
+  price_column: "price_inr"
+
+# ── Preprocessing ─────────────────────────────────────────────
+preprocessing:
+  missing_value_ffill_limit: 3      # forward-fill gap limit in days
+  outlier_iqr_multiplier: 3.0       # IQR fence for outlier capping
+  train_val_test_split:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  min_history_days: 90              # minimum days of history required to train
+  normalization: "min-max"          # "min-max" | "z-score" | "none"
+
+# ── Model Hyperparameters ─────────────────────────────────────
+models:
+  arima:
+    max_p: 5
+    max_q: 5
+    max_d: 2
+    seasonal: true
+    m: 7                            # weekly seasonality period
+    information_criterion: "aic"
+    n_jobs: -1
+
+  prophet:
+    changepoint_prior_scale: 0.05
+    seasonality_prior_scale: 10.0
+    holidays_prior_scale: 10.0
+    seasonality_mode: "multiplicative"
+    weekly_seasonality: true
+    yearly_seasonality: true
+    add_country_holidays: "IN"
+    forecast_horizon_days: 30
+
+  lstm:
+    lookback_days: 30
+    forecast_days: 7
+    units: [128, 64]
+    dropout: 0.2
+    batch_size: 32
+    epochs: 100
+    patience: 10                    # early stopping patience
+    learning_rate: 0.001
+
+  xgboost:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    n_jobs: -1
+    optuna_trials: 50
+
+  ensemble:
+    weights:
+      prophet: 0.35
+      lstm: 0.35
+      xgboost: 0.30
+
+# ── Pricing Engine ────────────────────────────────────────────
+pricing:
+  elasticity:
+    alpha: 0.15          # demand sensitivity coefficient
+    beta: 0.08           # inventory pressure coefficient
+    gamma: 0.05          # competitive response weight
+    price_change_frequency_hours: 1
+    max_price_increase_pct: 25.0
+    min_margin_floor_pct: 5.0
+
+  rl_agent:
+    algorithm: "PPO"
+    total_timesteps: 1_000_000
+    learning_rate: 0.0003
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    gamma: 0.99
+    clip_range: 0.2
+    action_space_bins: 11           # -10% to +10% in 2% increments
+    stockout_penalty: -50.0
+    churn_penalty: -10.0
+    model_save_path: "models/artifacts/rl_pricing"
+
+# ── Synthetic Data ────────────────────────────────────────────
+synthetic:
+  scenarios_config: "synthetic/scenarios.json"
+  seed: 42
+  default_base_demand: 1000
+  default_base_price_inr: 500
+  demand_distribution: "negative_binomial"
+  price_distribution: "truncated_normal"
+  simulation_days: 365
+
+# ── Dashboard ─────────────────────────────────────────────────
+dashboard:
+  title: "Demand & Pricing Intelligence — Indian Cities"
+  host: "0.0.0.0"
+  port: 8501
+  theme: "light"
+  refresh_interval_seconds: 300
+  max_forecast_horizon_days: 60
+  default_city: "Mumbai"
+  default_category: "fmcg"
+
+# ── Logging ──────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+
+# ── MLflow ───────────────────────────────────────────────────
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "demand_pricing_india"
+  artifact_location: "mlruns/artifacts"
+
+# ── API ──────────────────────────────────────────────────────
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 2
+  reload: false

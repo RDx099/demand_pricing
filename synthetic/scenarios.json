@@ -1,0 +1,370 @@
+{
+  "version": "1.0.0",
+  "description": "Indian city-specific demand scenario configurations for synthetic data generation",
+  "last_updated": "2026-02-01",
+
+  "scenarios": [
+
+    {
+      "id": "diwali",
+      "name": "Diwali Festival Season",
+      "type": "festival",
+      "description": "The largest Hindu festival drives massive consumer spending across electronics, apparel, sweets, gifts, and home decor.",
+      "typical_dates": {
+        "note": "Diwali falls on different dates each year (Oct-Nov). Set anchor_month_day dynamically.",
+        "2023": "2023-11-12",
+        "2024": "2024-11-01",
+        "2025": "2025-10-20",
+        "2026": "2026-11-08"
+      },
+      "duration": {
+        "buildup_days": 21,
+        "peak_days": 3,
+        "tail_days": 7
+      },
+      "curve_shape": "bell_with_tail",
+      "applicable_cities": ["Delhi", "Mumbai", "Bangalore", "Hyderabad", "Pune", "Ahmedabad", "Chennai", "Kolkata"],
+      "city_multiplier_modifier": {
+        "Delhi":     1.20,
+        "Mumbai":    1.15,
+        "Bangalore": 1.10,
+        "Ahmedabad": 1.25,
+        "Hyderabad": 1.05,
+        "Chennai":   0.85,
+        "Kolkata":   1.00,
+        "Pune":      1.05
+      },
+      "category_effects": {
+        "fmcg":          { "multiplier": 2.0, "price_pressure": 0.08 },
+        "electronics":   { "multiplier": 3.5, "price_pressure": 0.12 },
+        "apparel":       { "multiplier": 2.8, "price_pressure": 0.10 },
+        "food_delivery": { "multiplier": 1.8, "price_pressure": 0.05 },
+        "transport":     { "multiplier": 1.4, "price_pressure": 0.15 },
+        "fresh_produce": { "multiplier": 1.5, "price_pressure": 0.06 }
+      },
+      "competitor_response_lag_hours": 12,
+      "notes": "Includes Dhanteras (2 days before Diwali) — electronics peak is on Dhanteras."
+    },
+
+    {
+      "id": "holi",
+      "name": "Holi Festival",
+      "type": "festival",
+      "description": "Spring festival of colors drives short, sharp spikes in water guns, colors, sweets, and beverages.",
+      "typical_dates": {
+        "note": "Full moon day of Phalgun (Feb-Mar)",
+        "2024": "2024-03-25",
+        "2025": "2025-03-14",
+        "2026": "2026-03-03"
+      },
+      "duration": {
+        "buildup_days": 7,
+        "peak_days": 2,
+        "tail_days": 2
+      },
+      "curve_shape": "sharp_spike",
+      "applicable_cities": ["Delhi", "Mumbai", "Bangalore", "Hyderabad", "Pune", "Ahmedabad", "Kolkata"],
+      "city_multiplier_modifier": {
+        "Delhi":     1.30,
+        "Mumbai":    1.15,
+        "Bangalore": 0.90,
+        "Ahmedabad": 1.20,
+        "Hyderabad": 1.00,
+        "Chennai":   0.60,
+        "Kolkata":   1.10,
+        "Pune":      1.10
+      },
+      "category_effects": {
+        "fmcg":          { "multiplier": 2.5, "price_pressure": 0.05 },
+        "electronics":   { "multiplier": 1.1, "price_pressure": 0.00 },
+        "apparel":       { "multiplier": 1.8, "price_pressure": 0.06 },
+        "food_delivery": { "multiplier": 2.2, "price_pressure": 0.08 },
+        "transport":     { "multiplier": 1.6, "price_pressure": 0.20 },
+        "fresh_produce": { "multiplier": 2.0, "price_pressure": 0.10 }
+      },
+      "competitor_response_lag_hours": 6,
+      "notes": "Strong north India effect; lower in south India."
+    },
+
+    {
+      "id": "eid_ul_fitr",
+      "name": "Eid ul-Fitr (End of Ramadan)",
+      "type": "festival",
+      "description": "End of Ramadan drives strong demand for apparel (new clothes), sweets, and food items.",
+      "typical_dates": {
+        "note": "Lunar calendar — date varies each year",
+        "2024": "2024-04-10",
+        "2025": "2025-03-31",
+        "2026": "2026-03-20"
+      },
+      "duration": {
+        "buildup_days": 14,
+        "peak_days": 2,
+        "tail_days": 3
+      },
+      "curve_shape": "bell",
+      "applicable_cities": ["Mumbai", "Delhi", "Hyderabad", "Kolkata", "Bangalore", "Chennai"],
+      "city_multiplier_modifier": {
+        "Mumbai":    1.20,
+        "Delhi":     1.15,
+        "Hyderabad": 1.25,
+        "Kolkata":   1.20,
+        "Bangalore": 1.05,
+        "Chennai":   1.10
+      },
+      "category_effects": {
+        "fmcg":          { "multiplier": 2.2, "price_pressure": 0.07 },
+        "electronics":   { "multiplier": 1.4, "price_pressure": 0.04 },
+        "apparel":       { "multiplier": 3.2, "price_pressure": 0.12 },
+        "food_delivery": { "multiplier": 2.8, "price_pressure": 0.06 },
+        "transport":     { "multiplier": 1.5, "price_pressure": 0.18 },
+        "fresh_produce": { "multiplier": 2.5, "price_pressure": 0.08 }
+      },
+      "competitor_response_lag_hours": 10
+    },
+
+    {
+      "id": "navratri_garba",
+      "name": "Navratri / Garba Season",
+      "type": "festival",
+      "description": "Nine-night festival with massive garba events — huge demand for ethnic apparel, footwear, and food.",
+      "typical_dates": {
+        "2024": "2024-10-03",
+        "2025": "2025-09-22",
+        "2026": "2026-10-12"
+      },
+      "duration": {
+        "buildup_days": 10,
+        "peak_days": 9,
+        "tail_days": 2
+      },
+      "curve_shape": "plateau",
+      "applicable_cities": ["Ahmedabad", "Mumbai", "Delhi", "Pune", "Bangalore"],
+      "city_multiplier_modifier": {
+        "Ahmedabad": 1.50,
+        "Mumbai":    1.20,
+        "Delhi":     1.10,
+        "Pune":      1.15,
+        "Bangalore": 0.90
+      },
+      "category_effects": {
+        "fmcg":          { "multiplier": 1.6, "price_pressure": 0.04 },
+        "electronics":   { "multiplier": 1.2, "price_pressure": 0.02 },
+        "apparel":       { "multiplier": 4.0, "price_pressure": 0.15 },
+        "food_delivery": { "multiplier": 2.5, "price_pressure": 0.10 },
+        "transport":     { "multiplier": 1.8, "price_pressure": 0.25 },
+        "fresh_produce": { "multiplier": 1.4, "price_pressure": 0.05 }
+      },
+      "competitor_response_lag_hours": 18
+    },
+
+    {
+      "id": "durga_puja",
+      "name": "Durga Puja (Kolkata Special)",
+      "type": "festival",
+      "description": "The biggest event in West Bengal — city-wide celebration with pandal hopping, massive consumer spend.",
+      "typical_dates": {
+        "2024": "2024-10-10",
+        "2025": "2025-09-29",
+        "2026": "2026-10-19"
+      },
+      "duration": {
+        "buildup_days": 14,
+        "peak_days": 5,
+        "tail_days": 5
+      },
+      "curve_shape": "bell_with_tail",
+      "applicable_cities": ["Kolkata"],
+      "city_multiplier_modifier": {
+        "Kolkata": 1.50
+      },
+      "category_effects": {
+        "fmcg":          { "multiplier": 2.8, "price_pressure": 0.08 },
+        "electronics":   { "multiplier": 2.2, "price_pressure": 0.10 },
+        "apparel":       { "multiplier": 5.0, "price_pressure": 0.18 },
+        "food_delivery": { "multiplier": 3.5, "price_pressure": 0.12 },
+        "transport":     { "multiplier": 2.5, "price_pressure": 0.30 },
+        "fresh_produce": { "multiplier": 2.0, "price_pressure": 0.10 }
+      },
+      "competitor_response_lag_hours": 8
+    },
+
+    {
+      "id": "ipl_cricket_match",
+      "name": "IPL / Cricket Match Night",
+      "type": "sporting_event",
+      "description": "Indian Premier League matches create evening demand spikes for food delivery, beverages, and snacks. Home-city effect is strongest.",
+      "schedule_source": "synthetic (randomized 70-match season, Apr-May + playoffs)",
+      "typical_season": {
+        "start_month": 3,
+        "end_month": 6,
+        "matches_per_season": 74
+      },
+      "duration": {
+        "buildup_hours": 2,
+        "match_hours": 4,
+        "post_match_hours": 1
+      },
+      "ipl_teams_by_city": {
+        "Mumbai":    ["Mumbai Indians"],
+        "Delhi":     ["Delhi Capitals"],
+        "Bangalore": ["Royal Challengers Bangalore"],
+        "Kolkata":   ["Kolkata Knight Riders"],
+        "Chennai":   ["Chennai Super Kings"],
+        "Hyderabad": ["Sunrisers Hyderabad"],
+        "Pune":      ["Rising Pune Supergiant (retired)"],
+        "Ahmedabad": ["Gujarat Titans"]
+      },
+      "home_match_multiplier": 1.3,
+      "away_match_multiplier": 1.1,
+      "category_effects": {
+        "fmcg":          { "multiplier": 1.8, "price_pressure": 0.05 },
+        "electronics":   { "multiplier": 1.0, "price_pressure": 0.00 },
+        "apparel":       { "multiplier": 1.0, "price_pressure": 0.00 },
+        "food_delivery": { "multiplier": 2.5, "price_pressure": 0.15 },
+        "transport":     { "multiplier": 2.8, "price_pressure": 0.35 },
+        "fresh_produce": { "multiplier": 1.2, "price_pressure": 0.03 }
+      },
+      "competitor_response_lag_hours": 1,
+      "notes": "Post-match transport surge is very short (30-60 min) and very intense."
+    },
+
+    {
+      "id": "monsoon_season",
+      "name": "Monsoon Season (Jun–Sep)",
+      "type": "weather_event",
+      "description": "Southwest monsoon dramatically shifts demand patterns: drops for outdoor/perishables, spikes for rain gear and hot beverages.",
+      "duration": {
+        "onset_days": 7,
+        "peak_days": 90,
+        "withdrawal_days": 14
+      },
+      "typical_onset": {
+        "Kerala":    "June 1",
+        "Mumbai":    "June 10",
+        "Delhi":     "June 29",
+        "Kolkata":   "June 7",
+        "Chennai":   "October 15 (NE Monsoon)",
+        "Bangalore": "June 10",
+        "Hyderabad": "June 20",
+        "Ahmedabad": "June 28"
+      },
+      "curve_shape": "seasonal_step",
+      "applicable_cities": ["Mumbai", "Delhi", "Kolkata", "Bangalore", "Hyderabad", "Chennai", "Pune", "Ahmedabad"],
+      "city_rainfall_intensity": {
+        "Mumbai":    "very_high",
+        "Kolkata":   "high",
+        "Chennai":   "high",
+        "Bangalore": "moderate",
+        "Hyderabad": "moderate",
+        "Delhi":     "moderate",
+        "Ahmedabad": "moderate",
+        "Pune":      "high"
+      },
+      "category_effects": {
+        "fmcg":          { "rain_gear_multiplier": 3.5, "general_multiplier": 0.85, "price_pressure": 0.04 },
+        "electronics":   { "multiplier": 0.90, "price_pressure": -0.02 },
+        "apparel":       { "rain_apparel_multiplier": 4.0, "general_multiplier": 0.75, "price_pressure": 0.08 },
+        "food_delivery": { "multiplier": 1.6, "price_pressure": 0.12 },
+        "transport":     { "multiplier": 1.8, "price_pressure": 0.25 },
+        "fresh_produce": { "multiplier": 0.70, "price_pressure": 0.15 }
+      },
+      "competitor_response_lag_hours": 24
+    },
+
+    {
+      "id": "new_year_eve",
+      "name": "New Year's Eve / New Year",
+      "type": "celebration",
+      "description": "Urban party-centric celebration with sharp demand spikes for dining, beverages, apparel, and transport.",
+      "anchor_date": "12-31",
+      "duration": {
+        "buildup_days": 3,
+        "peak_days": 2,
+        "tail_days": 1
+      },
+      "curve_shape": "sharp_spike",
+      "applicable_cities": ["Mumbai", "Bangalore", "Delhi", "Hyderabad", "Pune", "Chennai", "Kolkata"],
+      "city_multiplier_modifier": {
+        "Mumbai":    1.35,
+        "Bangalore": 1.30,
+        "Delhi":     1.20,
+        "Hyderabad": 1.15,
+        "Pune":      1.20,
+        "Chennai":   1.10,
+        "Kolkata":   1.15,
+        "Ahmedabad": 0.90
+      },
+      "category_effects": {
+        "fmcg":          { "multiplier": 2.0, "price_pressure": 0.05 },
+        "electronics":   { "multiplier": 1.3, "price_pressure": 0.03 },
+        "apparel":       { "multiplier": 2.5, "price_pressure": 0.10 },
+        "food_delivery": { "multiplier": 2.8, "price_pressure": 0.20 },
+        "transport":     { "multiplier": 3.0, "price_pressure": 0.40 },
+        "fresh_produce": { "multiplier": 1.5, "price_pressure": 0.08 }
+      },
+      "competitor_response_lag_hours": 4
+    },
+
+    {
+      "id": "supply_disruption",
+      "name": "Supply Chain Disruption / Bandh",
+      "type": "disruption",
+      "description": "Simulates a sudden supply shock (Bharat Bandh, transport strike, etc.) causing inventory crash.",
+      "duration": {
+        "shock_days": 1,
+        "acute_days": 2,
+        "recovery_days": 7
+      },
+      "recovery_curve": "exponential",
+      "recovery_rate": 0.35,
+      "applicable_cities": ["Delhi", "Mumbai", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Pune", "Ahmedabad"],
+      "category_effects": {
+        "fmcg":          { "supply_drop_pct": 0.65, "demand_elastic_drop_pct": 0.25 },
+        "electronics":   { "supply_drop_pct": 0.80, "demand_elastic_drop_pct": 0.10 },
+        "apparel":       { "supply_drop_pct": 0.70, "demand_elastic_drop_pct": 0.15 },
+        "food_delivery": { "supply_drop_pct": 0.50, "demand_elastic_drop_pct": 0.30 },
+        "transport":     { "supply_drop_pct": 0.90, "demand_elastic_drop_pct": 0.40 },
+        "fresh_produce": { "supply_drop_pct": 0.75, "demand_elastic_drop_pct": 0.35 }
+      },
+      "price_effect": "panic_buying_spike",
+      "price_multiplier_day1": 1.30,
+      "competitor_response_lag_hours": 2
+    },
+
+    {
+      "id": "end_of_season_sale",
+      "name": "End-of-Season / Big Billion Day Sale",
+      "type": "promotional_event",
+      "description": "E-commerce mega-sales (Flipkart Big Billion Days, Amazon Great Indian Festival) driving coordinated demand spikes.",
+      "typical_months": [10, 11],
+      "duration": {
+        "pre_sale_teaser_days": 7,
+        "sale_days": 5,
+        "post_sale_hangover_days": 3
+      },
+      "curve_shape": "cliff_and_hangover",
+      "applicable_cities": ["Delhi", "Mumbai", "Bangalore", "Chennai", "Kolkata", "Hyderabad", "Pune", "Ahmedabad"],
+      "category_effects": {
+        "fmcg":          { "multiplier": 2.5, "price_pressure": -0.25 },
+        "electronics":   { "multiplier": 5.0, "price_pressure": -0.35 },
+        "apparel":       { "multiplier": 4.5, "price_pressure": -0.40 },
+        "food_delivery": { "multiplier": 1.1, "price_pressure": 0.00 },
+        "transport":     { "multiplier": 1.2, "price_pressure": 0.05 },
+        "fresh_produce": { "multiplier": 1.0, "price_pressure": 0.00 }
+      },
+      "competitor_response_lag_hours": 0,
+      "notes": "Price pressure is negative (discounts). Revenue impact depends on volume vs. margin trade-off."
+    }
+  ],
+
+  "global_settings": {
+    "default_noise_std": 0.08,
+    "min_demand_floor": 0,
+    "random_seed": 42,
+    "demand_distribution": "negative_binomial",
+    "overdispersion": 0.3,
+    "price_variation_std": 0.05,
+    "max_price_increase_pct": 40.0
+  }
+}
